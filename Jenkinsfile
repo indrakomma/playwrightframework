@@ -40,15 +40,7 @@ pipeline {
             // Archive test reports
             archiveArtifacts artifacts: 'playwright-report/**/*', allowEmptyArchive: true
             archiveArtifacts artifacts: 'test-results/**/*', allowEmptyArchive: true
-            
-            // Publish HTML reports
-            publishHTML([
-                reportDir: 'playwright-report',
-                reportFiles: 'index.html',
-                reportName: 'Playwright Report',
-                keepAll: true,
-                alwaysLinkToLastBuild: false
-            ])
+            echo 'Test reports archived. View them in Jenkins UI under Build Artifacts.'
         }
 
         success {
